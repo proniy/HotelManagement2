@@ -1,0 +1,214 @@
+﻿<Window x:Class="HotelManagement.EmployeeManagementWindow"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление сотрудником" 
+        Height="500" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#f8f9fa">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="15" ShadowDepth="2" Color="Black" Opacity="0.1"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style TargetType="TextBox" x:Key="InputField">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox" x:Key="InputCombo">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="FormButton">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#667eea"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#5a67d8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,15"
+                Effect="{StaticResource DropShadowEffect}">
+            <TextBlock x:Name="txtTitle" 
+                       Text="Добавление сотрудника"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#2d3748"/>
+        </Border>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="5">
+            <StackPanel>
+                <!-- ФИО -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="ФИО*"/>
+                    <TextBox x:Name="txtFullName" 
+                             Style="{StaticResource InputField}"
+                             MaxLength="100"/>
+                </StackPanel>
+
+                <!-- Должность -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Должность*"/>
+                    <ComboBox x:Name="cmbPosition" 
+                              Style="{StaticResource InputCombo}">
+                        <ComboBoxItem Content="Администратор"/>
+                        <ComboBoxItem Content="Менеджер"/>
+                        <ComboBoxItem Content="Портье"/>
+                        <ComboBoxItem Content="Горничная"/>
+                        <ComboBoxItem Content="Повар"/>
+                        <ComboBoxItem Content="Официант"/>
+                        <ComboBoxItem Content="Охранник"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Контактная информация -->
+                <Border Background="#f1f5f9" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Контактная информация" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Телефон*"/>
+                            <TextBox x:Name="txtPhone" 
+                                     Style="{StaticResource InputField}"
+                                     MaxLength="20"/>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="Email"/>
+                            <TextBox x:Name="txtEmail" 
+                                     Style="{StaticResource InputField}"
+                                     MaxLength="100"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Паспортные данные -->
+                <Border Background="#f1f5f9" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Паспортные данные" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Серия и номер"/>
+                            <TextBox x:Name="txtPassport" 
+                                     Style="{StaticResource InputField}"
+                                     MaxLength="20"/>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="Дата приема на работу"/>
+                            <DatePicker x:Name="dpHireDate"
+                                        Style="{StaticResource DatePickerStyle}"
+                                        SelectedDate="{x:Static sys:DateTime.Today}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Зарплата -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Зарплата (₽)"/>
+                    <TextBox x:Name="txtSalary" 
+                             Style="{StaticResource InputField}"
+                             PreviewTextInput="NumberValidationTextBox"/>
+                </StackPanel>
+
+                <!-- Примечания -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Примечания"/>
+                    <TextBox x:Name="txtNotes" 
+                             Style="{StaticResource InputField}"
+                             Height="60"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <Button x:Name="btnCancel" 
+                    Content="Отмена"
+                    Style="{StaticResource FormButton}"
+                    Background="#e2e8f0"
+                    Foreground="#4a5568"
+                    Margin="0,0,10,0"
+                    Width="100"
+                    Click="btnCancel_Click"/>
+
+            <Button x:Name="btnSave" 
+                    Content="Сохранить"
+                    Style="{StaticResource FormButton}"
+                    Width="120"
+                    Click="btnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,176 @@
+﻿<Window x:Class="HotelManagement.ClientManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление клиентом" 
+        Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#f8f9fa">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style TargetType="DatePicker" x:Key="DatePickerStyle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="TextBox" x:Key="InputField">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="FormButton">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#667eea"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#5a67d8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,15">
+            <TextBlock x:Name="txtTitle" 
+                       Text="Добавление клиента"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#2d3748"/>
+        </Border>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="5">
+            <StackPanel>
+                <!-- ФИО -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="ФИО*"/>
+                    <TextBox x:Name="txtFullName" 
+                             Style="{StaticResource InputField}"
+                             MaxLength="100"/>
+                </StackPanel>
+
+                <!-- Телефон -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Телефон*"/>
+                    <TextBox x:Name="txtPhone" 
+                             Style="{StaticResource InputField}"
+                             MaxLength="20"/>
+                </StackPanel>
+
+                <!-- Email -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Email"/>
+                    <TextBox x:Name="txtEmail" 
+                             Style="{StaticResource InputField}"
+                             MaxLength="100"/>
+                </StackPanel>
+
+                <!-- Паспортные данные -->
+                <Border Background="#f1f5f9" 
+                        CornerRadius="8" 
+                        Padding="15"
+                        Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Паспортные данные" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Серия и номер"/>
+                            <TextBox x:Name="txtPassportNumber" 
+                                     Style="{StaticResource InputField}"
+                                     MaxLength="20"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="Кем выдан"/>
+                            <TextBox x:Name="txtPassportIssued" 
+                                     Style="{StaticResource InputField}"
+                                     MaxLength="200"/>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="Дата выдачи"/>
+                            <DatePicker x:Name="dpPassportDate"
+                                        Style="{StaticResource DatePickerStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Дополнительная информация -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Дополнительная информация"/>
+                    <TextBox x:Name="txtNotes" 
+                             Style="{StaticResource InputField}"
+                             Height="80"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <Button x:Name="btnCancel" 
+                    Content="Отмена"
+                    Style="{StaticResource FormButton}"
+                    Background="#e2e8f0"
+                    Foreground="#4a5568"
+                    Margin="0,0,10,0"
+                    Width="100"
+                    Click="btnCancel_Click"/>
+
+            <Button x:Name="btnSave" 
+                    Content="Сохранить"
+                    Style="{StaticResource FormButton}"
+                    Width="120"
+                    Click="btnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,231 @@
+
+
+-- Должности
+CREATE TABLE Post (
+    ID_Post_int SERIAL PRIMARY KEY,
+    Post_name_str VARCHAR(100) NOT NULL
+);
+
+-- Сотрудники
+CREATE TABLE Employee (
+    ID_Employee_int SERIAL PRIMARY KEY,
+    ID_Post_int INT REFERENCES Post(ID_Post_int) ON DELETE SET NULL,
+    Employee_name_str VARCHAR(100) NOT NULL,
+    Phone_int VARCHAR(20),
+    Mail_str VARCHAR(100),
+    Post_str VARCHAR(100),
+    Created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Таблица для авторизации (отдельная от Employee)
+CREATE TABLE UserAccounts (
+    ID_User SERIAL PRIMARY KEY,
+    ID_Employee_int INT REFERENCES Employee(ID_Employee_int) ON DELETE CASCADE,
+    Login VARCHAR(50) UNIQUE NOT NULL,
+    Password VARCHAR(255) NOT NULL,
+    Account_Type VARCHAR(20) NOT NULL CHECK (Account_Type IN ('Employee', 'Client', 'Admin')),
+    Is_Active BOOLEAN DEFAULT TRUE,
+    Failed_Attempts INT DEFAULT 0,
+    Last_Failed_Attempt TIMESTAMP,
+    Is_Locked BOOLEAN DEFAULT FALSE,
+    Locked_Until TIMESTAMP,
+    Created_Date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Last_Login TIMESTAMP
+);
+
+-- Клиенты
+CREATE TABLE Client (
+    ID_Client_int SERIAL PRIMARY KEY,
+    Client_name_str VARCHAR(100) NOT NULL,
+    Phone_int VARCHAR(20),
+    Mail_str VARCHAR(100),
+    Created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Услуги
+CREATE TABLE Service (
+    ID_Service_int SERIAL PRIMARY KEY,
+    Service_name_str VARCHAR(100) NOT NULL,
+    Service_price_int DECIMAL(10,2) NOT NULL
+);
+
+-- Номера
+CREATE TABLE Room (
+    ID_Room_int SERIAL PRIMARY KEY,
+    Room_number_str VARCHAR(10) UNIQUE NOT NULL,
+    Room_type VARCHAR(50),
+    Price_per_night DECIMAL(10,2),
+    Capacity INT,
+    Status VARCHAR(20) DEFAULT 'Свободен',
+    Description TEXT
+);
+
+-- Заказы
+CREATE TABLE "Order" (
+    ID_Order_int SERIAL PRIMARY KEY,
+    ID_Post_int INT REFERENCES Post(ID_Post_int) ON DELETE SET NULL,
+    ID_Employee_int INT REFERENCES Employee(ID_Employee_int) ON DELETE SET NULL,
+    ID_Client_int INT REFERENCES Client(ID_Client_int) ON DELETE CASCADE,
+    ID_Service_int INT REFERENCES Service(ID_Service_int) ON DELETE SET NULL,
+    ID_Room_int INT REFERENCES Room(ID_Room_int) ON DELETE CASCADE,
+    Client_name_str VARCHAR(100),
+    Employee_name_str VARCHAR(100),
+    Client_phone_int VARCHAR(20),
+    Service_name_str VARCHAR(100),
+    Room_number_str VARCHAR(10),
+    Date_of_extension_date DATE NOT NULL,
+    Order_price_int DECIMAL(10,2) NOT NULL,
+    Check_in_date DATE NOT NULL,
+    Check_out_date DATE NOT NULL,
+    Status VARCHAR(20) DEFAULT 'Забронирован',
+    Created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Отчеты
+CREATE TABLE Report (
+    ID_Report_int SERIAL PRIMARY KEY,
+    ID_Order_int INT REFERENCES "Order"(ID_Order_int) ON DELETE CASCADE,
+    ID_Post_int INT,
+    ID_Employee_int INT,
+    ID_Client_int INT,
+    ID_Service_int INT,
+    ID_Room_int INT,
+    Service_name_str VARCHAR(100),
+    Cost_per_period_int DECIMAL(10,2),
+    Order_period_date DATE,
+    Report_date DATE DEFAULT CURRENT_DATE
+);
+
+-- История входов
+CREATE TABLE LoginHistory (
+    ID_History SERIAL PRIMARY KEY,
+    ID_User INT REFERENCES UserAccounts(ID_User) ON DELETE SET NULL,
+    Login VARCHAR(50),
+    IP_Address VARCHAR(45),
+    Login_Time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Success BOOLEAN,
+    Failure_Reason VARCHAR(255)
+);
+
+-- Вставка тестовых данных
+INSERT INTO Post (Post_name_str) VALUES 
+('Администратор'),
+('Менеджер'),
+('Горничная'),
+('Портье');
+
+INSERT INTO Employee (ID_Post_int, Employee_name_str, Phone_int, Mail_str, Post_str) VALUES
+(1, 'Иванов Иван', '79101234567', 'admin@hotel.ru', 'Администратор'),
+(2, 'Петрова Анна', '79107654321', 'manager@hotel.ru', 'Менеджер'),
+(3, 'Сидорова Мария', '79109876543', 'maid@hotel.ru', 'Горничная'),
+(4, 'Кузнецов Сергей', '79105432167', 'porter@hotel.ru', 'Портье');
+
+-- Вставка учетных записей (пароли зашифрованы)
+INSERT INTO UserAccounts (ID_Employee_int, Login, Password, Account_Type, Is_Active) VALUES
+(1, 'admin', 'admin123', 'Admin', TRUE),
+(2, 'manager', 'manager123', 'Employee', TRUE),
+(3, 'maid', 'maid123', 'Employee', TRUE),
+(4, 'porter', 'porter123', 'Employee', TRUE),
+(NULL, 'client1', 'client123', 'Client', TRUE),
+(NULL, 'client2', 'client123', 'Client', TRUE);
+
+INSERT INTO Room (Room_number_str, Room_type, Price_per_night, Capacity, Description) VALUES
+('101', 'Стандарт', 3000.00, 2, 'Стандартный номер с двуспальной кроватью, телевизором и мини-баром'),
+('102', 'Стандарт', 3000.00, 2, 'Стандартный номер с двумя односпальными кроватями'),
+('103', 'Стандарт', 3500.00, 3, 'Стандартный номер для семьи'),
+('201', 'Люкс', 5000.00, 3, 'Номер люкс с гостиной зоной и видом на город'),
+('202', 'Люкс', 5000.00, 3, 'Номер люкс с джакуззи'),
+('301', 'Президентский', 10000.00, 4, 'Президентский люкс с отдельной гостиной и кухней'),
+('302', 'Президентский', 12000.00, 4, 'Президентский люкс с панорамным видом');
+
+INSERT INTO Service (Service_name_str, Service_price_int) VALUES
+('Завтрак в номер', 500.00),
+('SPA-процедуры', 2000.00),
+('Трансфер', 1000.00),
+('Экскурсия', 1500.00),
+('Прачечная', 300.00),
+('Ужин в ресторане', 800.00);
+
+INSERT INTO Client (Client_name_str, Phone_int, Mail_str) VALUES
+('Сидоров Алексей', '79102345678', 'sidorov@mail.ru'),
+('Петров Дмитрий', '79103456789', 'petrov@mail.ru'),
+('Козлова Елена', '79104567890', 'kozlova@mail.ru'),
+('Николаев Владимир', '79105678901', 'nikolaev@mail.ru');
+
+-- Функция для проверки блокировки аккаунта
+CREATE OR REPLACE FUNCTION check_account_lock()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Если аккаунт заблокирован и время блокировки еще не истекло
+    IF NEW.Is_Locked = TRUE AND NEW.Locked_Until > CURRENT_TIMESTAMP THEN
+        RAISE EXCEPTION 'Аккаунт заблокирован до %', NEW.Locked_Until;
+    END IF;
+    
+    -- Если время блокировки истекло, разблокировать аккаунт
+    IF NEW.Is_Locked = TRUE AND NEW.Locked_Until <= CURRENT_TIMESTAMP THEN
+        NEW.Is_Locked := FALSE;
+        NEW.Failed_Attempts := 0;
+        NEW.Locked_Until := NULL;
+    END IF;
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Триггер для проверки блокировки при входе
+CREATE TRIGGER check_account_lock_trigger
+    BEFORE UPDATE ON UserAccounts
+    FOR EACH ROW
+    EXECUTE FUNCTION check_account_lock();
+
+-- Функция для обработки неудачных попыток входа
+CREATE OR REPLACE FUNCTION handle_failed_login(p_login VARCHAR)
+RETURNS VOID AS $$
+DECLARE
+    v_user_id INT;
+    v_failed_attempts INT;
+    v_is_locked BOOLEAN;
+    v_locked_until TIMESTAMP;
+BEGIN
+    -- Находим пользователя
+    SELECT ID_User, Failed_Attempts, Is_Locked, Locked_Until 
+    INTO v_user_id, v_failed_attempts, v_is_locked, v_locked_until
+    FROM UserAccounts 
+    WHERE Login = p_login;
+    
+    IF v_user_id IS NOT NULL THEN
+        -- Увеличиваем счетчик неудачных попыток
+        v_failed_attempts := v_failed_attempts + 1;
+        
+        -- Если 5 или более неудачных попыток, блокируем на 30 минут
+        IF v_failed_attempts >= 5 THEN
+            UPDATE UserAccounts 
+            SET Failed_Attempts = v_failed_attempts,
+                Last_Failed_Attempt = CURRENT_TIMESTAMP,
+                Is_Locked = TRUE,
+                Locked_Until = CURRENT_TIMESTAMP + INTERVAL '30 minutes'
+            WHERE ID_User = v_user_id;
+        ELSE
+            -- Просто обновляем счетчик
+            UPDATE UserAccounts 
+            SET Failed_Attempts = v_failed_attempts,
+                Last_Failed_Attempt = CURRENT_TIMESTAMP
+            WHERE ID_User = v_user_id;
+        END IF;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Функция для сброса счетчика неудачных попыток при успешном входе
+CREATE OR REPLACE FUNCTION reset_failed_attempts(p_login VARCHAR)
+RETURNS VOID AS $$
+BEGIN
+    UPDATE UserAccounts 
+    SET Failed_Attempts = 0,
+        Last_Failed_Attempt = NULL,
+        Is_Locked = FALSE,
+        Locked_Until = NULL,
+        Last_Login = CURRENT_TIMESTAMP
+    WHERE Login = p_login;
+END;
+$$ LANGUAGE plpgsql;

@@ -1,0 +1,77 @@
+﻿<Window x:Class="HotelManagement.ClientHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История бронирований клиента" 
+        Height="500" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="#f8f9fa">
+
+    <Window.Resources>
+        <Style x:Key="CustomDataGridStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#e2e8f0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#f8f9fa"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserReorderColumns" Value="False"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="CanUserSortColumns" Value="True"/>
+            <Setter Property="SelectionMode" Value="Extended"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="RowHeight" Value="35"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock x:Name="txtClientName" 
+                           Text="История бронирований"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#2d3748"/>
+                <TextBlock x:Name="txtClientInfo"
+                           FontSize="14"
+                           Foreground="#4a5568"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица истории -->
+        <Border Grid.Row="1" 
+                Background="White"
+                CornerRadius="8"
+                Padding="1">
+            <DataGrid x:Name="dgHistory"
+                      Style="{StaticResource CustomDataGridStyle}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding [ID_Order_int]}" Width="50"/>
+                    <DataGridTextColumn Header="Номер" Binding="{Binding [Room_number_str]}" Width="80"/>
+                    <DataGridTextColumn Header="Заезд" Binding="{Binding [Check_in_date], StringFormat=\{0:dd.MM.yyyy\}}" Width="100"/>
+                    <DataGridTextColumn Header="Выезд" Binding="{Binding [Check_out_date], StringFormat=\{0:dd.MM.yyyy\}}" Width="100"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding [Order_price_int], StringFormat=\{0:N0\} ₽}" Width="100"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding [Status]}" Width="100"/>
+                    <DataGridTextColumn Header="Дата создания" Binding="{Binding [Created_date], StringFormat=\{0:dd.MM.yyyy HH:mm\}}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>

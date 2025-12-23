@@ -1,0 +1,129 @@
+﻿<Window x:Class="HotelManagement.EnhancedLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отель Престиж - Вход" 
+        Height="650" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f093fb" Offset="0"/>
+            <GradientStop Color="#f5576c" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border Grid.Row="0" 
+                    Background="{StaticResource PrimaryGradient}" 
+                    CornerRadius="12" 
+                    Margin="0,0,0,30" 
+                    Padding="20,25">
+                <StackPanel>
+                    <TextBlock Text="🏨" 
+                               FontSize="40" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,0,0,10"/>
+                    <TextBlock Text="Отель Престиж" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Добро пожаловать" 
+                               FontSize="16" 
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Opacity="0.9"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Форма входа -->
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="Логин" 
+                           FontSize="14" 
+                           FontWeight="Medium" 
+                           Margin="0,0,0,5"
+                           Foreground="#555555"/>
+                <TextBox x:Name="txtUsername" 
+                         Height="45"
+                         FontSize="14"
+                         Padding="10"/>
+
+                <TextBlock Text="Пароль" 
+                           FontSize="14" 
+                           FontWeight="Medium" 
+                           Margin="0,15,0,5"
+                           Foreground="#555555"/>
+                <PasswordBox x:Name="txtPassword" 
+                             Height="45"
+                             FontSize="14"
+                             Padding="10"/>
+
+                <Button x:Name="btnLogin" 
+                        Content="🔐 Войти" 
+                        Height="50"
+                        Margin="0,20,0,10"
+                        Click="btnLogin_Click"/>
+
+                <StackPanel Orientation="Horizontal" 
+                            HorizontalAlignment="Center" 
+                            Margin="0,10">
+                    <Button x:Name="btnRegisterClient" 
+                            Content="👤 Регистрация клиента" 
+                            Width="180"
+                            Height="40"
+                            Click="btnRegisterClient_Click"
+                            Background="{StaticResource SecondaryGradient}"/>
+                    <Button x:Name="btnGuest" 
+                            Content="👋 Войти как гость" 
+                            Width="180"
+                            Height="40"
+                            Margin="10,0,0,0"
+                            Click="btnGuest_Click"
+                            Background="#43e97b"/>
+                </StackPanel>
+
+                <!-- Тестовые данные -->
+                <Border Background="#F5F5F5" 
+                        CornerRadius="8" 
+                        Margin="0,30,0,0" 
+                        Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Тестовые доступы:" 
+                                   FontSize="12" 
+                                   FontWeight="SemiBold"
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="• Админ: admin / admin123" 
+                                   FontSize="11" 
+                                   Foreground="#666666"/>
+                        <TextBlock Text="• Менеджер: manager / manager123" 
+                                   FontSize="11" 
+                                   Foreground="#666666"/>
+                        <TextBlock Text="• Клиент: client1 / client123" 
+                                   FontSize="11" 
+                                   Foreground="#666666"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

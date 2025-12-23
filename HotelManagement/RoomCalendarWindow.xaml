@@ -1,0 +1,54 @@
+﻿<Window x:Class="HotelManagement.RoomCalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Календарь занятости" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="0" 
+                Background="#f8f9fa" 
+                Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnPrevMonth" 
+                        Content="◀ Предыдущий месяц"
+                        Click="btnPrevMonth_Click"/>
+                <TextBlock x:Name="lblCurrentMonth" 
+                           Text="Январь 2024"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="20,0"
+                           Width="150"
+                           TextAlignment="Center"/>
+                <Button x:Name="btnNextMonth" 
+                        Content="Следующий месяц ▶"
+                        Click="btnNextMonth_Click"/>
+                <Button x:Name="btnToday" 
+                        Content="Сегодня"
+                        Margin="20,0,0,0"
+                        Click="btnToday_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Календарь -->
+        <DataGrid Grid.Row="1" 
+                  x:Name="dgCalendar"
+                  AutoGenerateColumns="True"
+                  Margin="10"/>
+    </Grid>
+</Window>
